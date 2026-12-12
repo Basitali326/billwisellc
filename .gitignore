@@ -5,3 +5,6 @@ dist-preview
 .env.local
 .vercel
 *.zip
+
+.vercel
+.env*
