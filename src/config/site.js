@@ -2,7 +2,7 @@
 export const site = {
   name: 'Billwise LLC',
   shortName: 'Billwise',
-  url: 'https://billwisellc.com',
+  url: 'https://www.billwisellc.com', // canonical host: billwisellc.com redirects here
   email: 'Info@billwisellc.com',
   phone: '+1 503-360-9994',
   phoneHref: 'tel:+15033609994',

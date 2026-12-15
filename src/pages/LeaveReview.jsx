@@ -13,7 +13,7 @@ const steps = [
 ];
 
 export default function LeaveReview() {
-  useSEO({ title: 'Leave a Review', path: '/leave-a-review', description: 'Share your experience working with Billwise LLC.' });
+  useSEO({ title: 'Leave a Review', path: '/leave-a-review', description: 'Worked with Billwise LLC? Share your experience. Our team checks every review before it appears on the website.' });
   return (
     <PageTransition>
       <PageHero eyebrow="Leave a Review" title="Tell us how we did." accent={['did.']} intro="Your feedback helps us improve and helps other practices know what to expect." />

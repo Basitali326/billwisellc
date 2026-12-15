@@ -17,7 +17,7 @@ const values = [
 const initials = (name) => name.split(/\s+/).map((p) => p[0]).slice(0, 2).join('').toUpperCase();
 
 export default function About() {
-  useSEO({ title: 'About Us', path: '/about', description: 'Meet Billwise LLC: the team, mission and values behind our medical billing services for doctors, hospitals and clinics.' });
+  useSEO({ title: 'About Our Medical Billing Team', path: '/about', description: 'Billwise LLC is a team of medical billing and credentialing specialists with offices in Tigard, Oregon and Boulder, Colorado.' });
   return (
     <PageTransition>
       <PageHero eyebrow="About Billwise LLC" title="The team behind your billing." accent={['team']} />
@@ -41,7 +41,7 @@ export default function About() {
               {team.map((m) => (
                 <motion.div key={m.name} variants={item} className="rounded-3xl border border-mist-200 bg-white p-7 shadow-soft">
                   {m.photo ? (
-                    <img src={m.photo} alt="" loading="lazy" className="h-20 w-20 rounded-2xl object-cover" />
+                    <img src={m.photo} alt={`Photo of ${m.name}`} width={80} height={80} loading="lazy" decoding="async" className="h-20 w-20 rounded-2xl object-cover" />
                   ) : (
                     <span aria-hidden className="grid h-20 w-20 place-items-center rounded-2xl bg-navy-900 font-display text-2xl font-bold text-white">{initials(m.name)}</span>
                   )}

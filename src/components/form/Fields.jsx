@@ -101,8 +101,8 @@ export function FieldError({ id, error }) {
 export function Label({ htmlFor, children, required, hint }) {
   return (
     <label htmlFor={htmlFor} className="mb-2 flex items-baseline justify-between gap-2 text-sm font-semibold text-navy-900">
-      <span>{children}{required ? <span className="ml-0.5 text-royal-600" aria-hidden> *</span> : <span className="ml-1.5 font-normal text-mist-400">(optional)</span>}</span>
-      {hint && <span className="text-xs font-normal text-mist-400">{hint}</span>}
+      <span>{children}{required ? <span className="ml-0.5 text-royal-600" aria-hidden> *</span> : <span className="ml-1.5 font-normal text-mist-500">(optional)</span>}</span>
+      {hint && <span className="text-xs font-normal text-mist-500">{hint}</span>}
     </label>
   );
 }

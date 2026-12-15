@@ -9,7 +9,7 @@ import { Reveal } from '../components/ui/Reveal.jsx';
 import { site } from '../config/site.js';
 
 export default function Contact() {
-  useSEO({ title: 'Contact Us', path: '/contact', description: `Contact Billwise LLC. Email ${site.email}, call ${site.phone}, or request a call back.` });
+  useSEO({ title: 'Contact Us', path: '/contact', description: `Contact Billwise LLC: email ${site.email}, call ${site.phone}, or request a call back. Offices in Tigard, OR and Boulder, CO.` });
   return (
     <PageTransition>
       <PageHero eyebrow="Contact Us" title="Let’s talk." accent={['talk.']} intro="Reach us directly, or leave your details and we’ll get in touch." />

@@ -4,7 +4,7 @@ import Button from '../components/ui/Button.jsx';
 import LogoMark from '../components/ui/LogoMark.jsx';
 
 export default function NotFound() {
-  useSEO({ title: 'Page Not Found', path: '/404' });
+  useSEO({ title: 'Page Not Found', path: '/404', description: 'This page could not be found on the Billwise LLC website.', noindex: true });
   return (
     <PageTransition>
       <section className="relative grid min-h-[80vh] place-items-center overflow-hidden bg-navy-950 px-4 pt-24 text-center">

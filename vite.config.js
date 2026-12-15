@@ -46,11 +46,37 @@ function localApi(env) {
   };
 }
 
-export default defineConfig(({ mode }) => {
+/**
+ * `npm run preview` serves dist/ the way vercel.json does in production:
+ * /admin/* → app.html (client-only shell), unknown pages → 404.html with a 404 status.
+ */
+function previewRouting() {
+  return {
+    name: 'preview-routing',
+    configurePreviewServer(server) {
+      const dist = path.resolve('dist');
+      server.middlewares.use((req, res, next) => {
+        const { pathname } = new URL(req.url, 'http://localhost');
+        if (/^\/admin(\/|$)/.test(pathname)) { req.url = '/app.html'; return next(); }
+        const clean = pathname.replace(/\/+$/, '') || '/index';
+        const exists = fs.existsSync(path.join(dist, pathname)) || fs.existsSync(path.join(dist, `${clean}.html`));
+        if (!exists && !pathname.startsWith('/api/')) {
+          res.statusCode = 404;
+          res.setHeader('Content-Type', 'text/html; charset=utf-8');
+          return res.end(fs.readFileSync(path.join(dist, '404.html')));
+        }
+        next();
+      });
+    },
+  };
+}
+
+export default defineConfig(({ mode, isSsrBuild }) => {
   const env = loadEnv(mode, process.cwd(), '');
   return {
-    plugins: [react(), localApi(env)],
+    plugins: [react(), localApi(env), previewRouting()],
     base: process.env.PREVIEW_BUILD ? './' : '/',
-    build: { target: 'es2019', cssCodeSplit: true },
+    // The browser build writes a manifest so scripts/prerender.js can preload each page's JS.
+    build: { target: 'es2019', cssCodeSplit: true, manifest: !isSsrBuild },
   };
 });

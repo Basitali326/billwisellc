@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Plus } from 'lucide-react';
 import SectionHeading from '../ui/SectionHeading.jsx';
 import { Reveal, ease } from '../ui/Reveal.jsx';
@@ -36,21 +36,20 @@ export default function FAQ() {
                       </motion.span>
                     </button>
                   </h3>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        id={`faq-panel-${i}`}
-                        role="region"
-                        aria-labelledby={`faq-btn-${i}`}
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.4, ease }}
-                      >
-                        <p className="px-6 pb-6 leading-relaxed text-mist-500">{f.a}</p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  {/* Answers stay in the HTML (for search engines and the FAQPage data); closed ones are collapsed and inert. */}
+                  <motion.div
+                    id={`faq-panel-${i}`}
+                    role="region"
+                    aria-labelledby={`faq-btn-${i}`}
+                    aria-hidden={!isOpen}
+                    inert={isOpen ? undefined : ''}
+                    initial={false}
+                    animate={{ height: isOpen ? 'auto' : 0, opacity: isOpen ? 1 : 0 }}
+                    transition={{ duration: 0.4, ease }}
+                    className="overflow-hidden"
+                  >
+                    <p className="px-6 pb-6 leading-relaxed text-mist-500">{f.a}</p>
+                  </motion.div>
                 </div>
               </Reveal>
             );

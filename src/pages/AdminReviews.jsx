@@ -20,13 +20,7 @@ const fmt = (d) => new Date(d).toLocaleString('en-US', { dateStyle: 'medium', ti
 
 /** /admin/reviews — approve, hide or delete client reviews. Protected by ADMIN_PASSWORD on the server. */
 export default function AdminReviews() {
-  useSEO({ title: 'Review Admin', path: '/admin/reviews', description: 'Review moderation.' });
-  useEffect(() => {
-    const m = document.createElement('meta');
-    m.name = 'robots'; m.content = 'noindex, nofollow';
-    document.head.appendChild(m);
-    return () => m.remove();
-  }, []);
+  useSEO({ title: 'Review Admin', path: '/admin/reviews', description: 'Review moderation.', noindex: true });
 
   const [password, setPassword] = useState(store.get);
   const [input, setInput] = useState('');

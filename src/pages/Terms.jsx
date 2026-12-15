@@ -4,7 +4,7 @@ import LegalLayout from '../components/layout/LegalLayout.jsx';
 import { site } from '../config/site.js';
 
 export default function Terms() {
-  useSEO({ title: 'Terms and Conditions', path: '/terms-and-conditions', description: 'Terms and conditions for using the Billwise LLC website.' });
+  useSEO({ title: 'Terms and Conditions', path: '/terms-and-conditions', description: 'The terms that apply when you use the Billwise LLC website, including its forms. Services are provided only under a separate written agreement.' });
   return (
     <LegalLayout title="Terms and Conditions" accent={['Conditions']} intro="The terms that apply when you use the Billwise LLC website." updated="November 12, 2026">
       <p>These Terms and Conditions (“Terms”) govern your use of {site.url.replace('https://', '')} (the “Website”), operated by {site.name} (“Billwise,” “we,” “us” or “our”). By using the Website, you agree to these Terms. If you do not agree, please do not use the Website.</p>

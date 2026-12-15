@@ -38,9 +38,9 @@ function buildAlert(d) {
     'New Review Waiting for Approval — Billwise LLC Website',
     `Rating: <b style="color:#B45309">${stars}</b> · Status: <b>Pending approval</b>`,
     table(rows) + block('Review', d.message),
-    `The reviewer agreed that their name and review may be published. It is NOT on the website until you approve it at ${esc('https://billwisellc.com/admin/reviews')}.`,
+    `The reviewer agreed that their name and review may be published. It is NOT on the website until you approve it at ${esc('https://www.billwisellc.com/admin/reviews')}.`,
   );
-  const text = `New review waiting for approval (Billwise LLC website)\n\n${plain(rows)}\n\nReview:\n${d.message}\n\nApprove or delete it at https://billwisellc.com/admin/reviews`;
+  const text = `New review waiting for approval (Billwise LLC website)\n\n${plain(rows)}\n\nReview:\n${d.message}\n\nApprove or delete it at https://www.billwisellc.com/admin/reviews`;
   const subject = `[Review] ${d.rating}/5 from ${d.name}${d.practiceName ? ` — ${d.practiceName}` : ''}`;
   return { html, text, subject };
 }

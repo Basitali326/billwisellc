@@ -13,7 +13,7 @@ const next = [
 ];
 
 export default function SubmitRequest() {
-  useSEO({ title: 'Submit a Request', path: '/submit-request', description: 'Share your practice details and billing needs with Billwise LLC so our team can review them and follow up.' });
+  useSEO({ title: 'Submit a Billing Request', path: '/submit-request', description: 'Share your practice details and billing needs with Billwise LLC so our team can review them and follow up.' });
   return (
     <PageTransition>
       <PageHero eyebrow="Submit a Request" title="Tell us about your billing." accent={['billing.']} intro="Share your practice details and the billing issue you need help with, so our team can review it before we follow up." />

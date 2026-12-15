@@ -66,8 +66,8 @@ npm run dev               # http://localhost:5173 (the form works locally too)
 Other commands:
 
 ```bash
-npm run build      # production build → dist/
-npm run preview    # serve the production build locally (form backend not included)
+npm run build      # production build → dist/ (every public page prerendered to HTML, plus sitemap.xml)
+npm run preview    # serve dist/ like Vercel does: http://localhost:4173 (form backend not included)
 npm run test:api   # run the backend tests (mocked email, no real emails sent)
 ```
 

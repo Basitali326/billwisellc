@@ -37,7 +37,8 @@ export function SplitText({ text, accent = [], className = '', delay = 0, animat
   const words = text.split(' ');
   const trigger = animateOnMount ? { animate: 'show' } : { whileInView: 'show', viewport: { once: true } };
   return (
-    <motion.span className={className} initial="hidden" {...trigger} variants={{ show: { transition: { staggerChildren: 0.06, delayChildren: delay } } }} aria-label={text}>
+    <motion.span className={className} initial="hidden" {...trigger} variants={{ show: { transition: { staggerChildren: 0.06, delayChildren: delay } } }}>
+      <span className="sr-only">{text}</span>
       {words.map((w, i) => (
         <span key={i} className="-mb-[0.2em] inline-block overflow-hidden pb-[0.2em] align-top" aria-hidden>
           <motion.span

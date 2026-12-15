@@ -90,7 +90,7 @@ export default function RequestForm() {
                   <Segmented name="urgency" label="Urgency" value={data.urgency} onChange={set('urgency')} error={err('urgency')} options={[{ value: 'Low' }, { value: 'Medium' }, { value: 'High' }]} tones={{ Low: 'bg-emerald-500', Medium: 'bg-amber-500', High: 'bg-red-500' }} />
 
                   <div>
-                    <p className="mb-2 text-sm font-semibold text-navy-900">Supporting Document <span className="font-normal text-mist-400">(optional)</span></p>
+                    <p className="mb-2 text-sm font-semibold text-navy-900">Supporting Document <span className="font-normal text-mist-500">(optional)</span></p>
                     {file ? (
                       <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-3 rounded-2xl border border-royal-200 bg-royal-50 p-4">
                         <span className="grid h-10 w-10 place-items-center rounded-xl bg-white text-royal-700"><Paperclip className="h-5 w-5" aria-hidden /></span>

@@ -24,7 +24,7 @@ export default function ContactCards() {
             <Tag href={c.href} {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className={`group flex items-center gap-5 rounded-3xl border border-mist-200 bg-white p-6 shadow-soft transition-all duration-500 ${c.href ? 'hover:-translate-y-1 hover:border-royal-200 hover:shadow-lift' : ''}`}>
               <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-navy-900 text-white transition-colors duration-500 group-hover:bg-royal-600"><c.icon className="h-6 w-6" aria-hidden /></span>
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-medium text-mist-400">{c.label}</p>
+                <p className="text-sm font-medium text-mist-500">{c.label}</p>
                 <p className="mt-0.5 break-words font-display text-lg font-semibold text-navy-900 sm:text-xl">{c.value}</p>
               </div>
               {c.href && <ArrowUpRight className="h-5 w-5 shrink-0 text-mist-300 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-royal-600" aria-hidden />}

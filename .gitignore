@@ -5,6 +5,7 @@ dist-preview
 .env.local
 .vercel
 *.zip
+dist-ssr
 
 .vercel
 .env*
