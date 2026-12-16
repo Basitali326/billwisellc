@@ -21,6 +21,14 @@ export default function Intro() {
             accent={['care', 'precision.']}
             intro="Billwise LLC is a medical billing services company. We help doctors, hospitals and clinics keep claims moving, resolve billing issues, and understand where their revenue stands, so their teams can spend more time on patient care."
           />
+          <Reveal delay={0.2}>
+            <p className="mt-6 leading-relaxed text-mist-600">
+              Learn how we handle{' '}
+              <Link to="/services/denial-management" className="font-medium text-royal-700 underline decoration-royal-200 underline-offset-4 hover:decoration-royal-600">denial management</Link>,{' '}
+              <Link to="/services/ar-follow-up" className="font-medium text-royal-700 underline decoration-royal-200 underline-offset-4 hover:decoration-royal-600">A/R follow-up</Link> and{' '}
+              <Link to="/services/credentialing" className="font-medium text-royal-700 underline decoration-royal-200 underline-offset-4 hover:decoration-royal-600">provider credentialing</Link>.
+            </p>
+          </Reveal>
           <Reveal delay={0.25}>
             <Link to="/about" className="group mt-8 inline-flex items-center gap-2 font-semibold text-royal-700">
               More about us <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />

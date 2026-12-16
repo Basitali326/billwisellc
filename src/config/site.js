@@ -9,6 +9,8 @@ export const site = {
   locations: [
     {
       label: 'Oregon Office Address',
+      page: '/medical-billing-oregon',
+      pageLabel: 'Medical Billing in Oregon',
       street: '9710 SW North Dakota St',
       city: 'Tigard',
       region: 'OR',
@@ -19,6 +21,8 @@ export const site = {
     },
     {
       label: 'Colorado Office Address',
+      page: '/medical-billing-colorado',
+      pageLabel: 'Medical Billing in Colorado',
       street: '1942 Broadway Ste 314C',
       city: 'Boulder',
       region: 'CO',

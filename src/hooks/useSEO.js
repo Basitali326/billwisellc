@@ -22,15 +22,16 @@ function setMeta(attr, key, content) {
 /**
  * Per-page title, description, canonical, Open Graph tags and optional page JSON-LD.
  *   title    – shown as "title | Billwise LLC" (omit on the home page)
+ *   seoTitle – exact full title instead, e.g. a search phrase that already names the brand or doesn't need it
  *   jsonLd   – extra structured data for this page only (e.g. FAQPage)
  *   noindex  – keep this page out of search results
  */
-export default function useSEO({ title, description = site.description, path = '/', jsonLd, noindex = false }) {
+export default function useSEO({ title, seoTitle, description = site.description, path = '/', jsonLd, noindex = false }) {
+  const full = seoTitle || fullTitle(title);
   const collector = useContext(SeoContext);
-  if (collector) Object.assign(collector, { title: fullTitle(title), description, path, jsonLd, noindex });
+  if (collector) Object.assign(collector, { title: full, description, path, jsonLd, noindex });
 
   useEffect(() => {
-    const full = fullTitle(title);
     const url = site.url + path;
     document.title = full;
     setMeta('name', 'description', description);
@@ -56,5 +57,5 @@ export default function useSEO({ title, description = site.description, path = '
       s.textContent = JSON.stringify(data);
       document.head.appendChild(s);
     }
-  }, [title, description, path, jsonLd, noindex]);
+  }, [full, description, path, jsonLd, noindex]);
 }

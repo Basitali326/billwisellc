@@ -46,9 +46,12 @@ export default function Footer() {
               })}
             </div>
           </div>
-          <FooterCol title="Company" className="lg:col-span-2" links={[...nav, { label: 'Submit a Request', to: '/submit-request' }, { label: 'Leave a Review', to: '/leave-a-review' }]} />
-          <FooterCol title="Services" className="lg:col-span-4 sm:[&_ul]:columns-2 lg:[&_ul]:columns-1 xl:[&_ul]:columns-2" links={services.map((s) => ({ label: s.title, to: `/services#${s.slug}` }))} />
-          <FooterCol title="Legal" className="lg:col-span-2" links={[{ label: 'Privacy Policy', to: '/privacy-policy' }, { label: 'Terms and Conditions', to: '/terms-and-conditions' }]} />
+          <FooterCol title="Company" className="lg:col-span-2" links={[...nav, { label: 'Blog', to: '/blog' }, { label: 'Submit a Request', to: '/submit-request' }, { label: 'Leave a Review', to: '/leave-a-review' }]} />
+          <FooterCol title="Services" className="lg:col-span-4 sm:[&_ul]:columns-2 lg:[&_ul]:columns-1 xl:[&_ul]:columns-2" links={services.map((s) => ({ label: s.title, to: `/services/${s.slug}` }))} />
+          <div className="space-y-10 lg:col-span-2">
+            <FooterCol title="Locations" links={site.locations.filter((l) => l.page).map((l) => ({ label: l.pageLabel, to: l.page }))} />
+            <FooterCol title="Legal" links={[{ label: 'Privacy Policy', to: '/privacy-policy' }, { label: 'Terms and Conditions', to: '/terms-and-conditions' }]} />
+          </div>
         </div>
         <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-sm text-mist-400 sm:flex-row sm:items-center">
           <p>© {year} {site.name}. All rights reserved.</p>

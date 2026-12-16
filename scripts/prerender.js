@@ -23,7 +23,7 @@ const ROOT = process.cwd();
 const DIST = path.join(ROOT, 'dist');
 const SSR_DIR = path.join(ROOT, 'dist-ssr');
 
-/** Public pages. `sources` decide the sitemap <lastmod> (latest git change among them). */
+/** Fixed public pages. `sources` decide the sitemap <lastmod> (latest git change among them). */
 const ROUTES = [
   { path: '/', out: 'index.html', page: 'src/pages/Home.jsx', sources: ['src/pages/Home.jsx', 'src/components/home', 'src/config/faqs.js', 'src/config/services.js'] },
   { path: '/about', out: 'about.html', page: 'src/pages/About.jsx', sources: ['src/pages/About.jsx', 'src/config/team.js'] },
@@ -122,10 +122,15 @@ const check = (cond, msg) => { if (!cond) problems.push(msg); };
 
 const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8').replace(/\s*<!-- Per-page title[^>]*-->/, '');
 const manifest = JSON.parse(fs.readFileSync(path.join(DIST, '.vite', 'manifest.json'), 'utf8'));
-const { render } = await import(pathToFileURL(path.join(SSR_DIR, 'entry-server.js')).href);
+const { render, contentRoutes } = await import(pathToFileURL(path.join(SSR_DIR, 'entry-server.js')).href);
+// Service, location and blog pages come from the content files (src/content); see contentRoutes().
+const ALL_ROUTES = [...ROUTES, ...contentRoutes()];
+// Expected length of the written content, by page type (reported, not enforced).
+const WORD_RANGES = { service: [600, 900], location: [500, 700], post: [900, 1200] };
+const wordNotes = [];
 
 const seen = { title: new Map(), description: new Map() };
-for (const route of [...ROUTES, NOT_FOUND]) {
+for (const route of [...ALL_ROUTES, NOT_FOUND]) {
   const { html, seo } = await render(route.path);
   seo.path = route === NOT_FOUND ? '/404' : route.path;
   const label = route === NOT_FOUND ? '404 page' : route.path;
@@ -142,11 +147,15 @@ for (const route of [...ROUTES, NOT_FOUND]) {
     }
   }
 
+  const range = WORD_RANGES[route.kind];
+  if (range && (route.words < range[0] || route.words > range[1])) wordNotes.push(`${route.path}: ${route.words} words (aim for ${range[0]}–${range[1]})`);
+
   const page = template
     .replace('<!--app-head-->', headFor(seo, route.page === 'src/pages/Home.jsx' ? [] : preloads(manifest, route.page)))
     .replace('<!--app-html-->', html);
+  fs.mkdirSync(path.dirname(path.join(DIST, route.out)), { recursive: true });
   fs.writeFileSync(path.join(DIST, route.out), page);
-  console.log(`  prerendered ${route.out.padEnd(26)} ${seo.title}`);
+  console.log(`  prerendered ${route.out.padEnd(48)} ${String(route.words ?? '').padStart(5)}  ${seo.title}${route.draft ? '  [DRAFT]' : ''}`);
 }
 
 // Empty shell for client-only routes (/admin/*). Never indexed.
@@ -160,7 +169,7 @@ fs.writeFileSync(
 // Sitemap: public pages only (no /admin, no /api, no 404).
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${ROUTES.map((r) => `  <url><loc>${site.url}${r.path === '/' ? '/' : r.path}</loc><lastmod>${lastmod(r.sources)}</lastmod></url>`).join('\n')}
+${ALL_ROUTES.filter((r) => r.sitemap !== false).map((r) => `  <url><loc>${site.url}${r.path === '/' ? '/' : r.path}</loc><lastmod>${lastmod(r.sources)}</lastmod></url>`).join('\n')}
 </urlset>
 `;
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemap);
@@ -173,4 +182,5 @@ if (problems.length) {
   console.error(`\nSEO checks failed:\n  - ${problems.join('\n  - ')}\n`);
   process.exit(1);
 }
-console.log(`  wrote app.html (admin shell) and sitemap.xml (${ROUTES.length} pages)`);
+if (wordNotes.length) console.log(`\n  Content length notes:\n    - ${wordNotes.join('\n    - ')}\n`);
+console.log(`  wrote app.html (admin shell) and sitemap.xml (${ALL_ROUTES.filter((r) => r.sitemap !== false).length} pages)`);

@@ -19,7 +19,7 @@ export default function ServicesOverview() {
             const Icon = getIcon(s.icon);
             return (
               <motion.div key={s.slug} variants={item}>
-                <Link to={`/services#${s.slug}`} className="group flex items-center gap-4 rounded-2xl border border-mist-200 bg-white p-4 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-royal-200 hover:shadow-lift">
+                <Link to={`/services/${s.slug}`} className="group flex items-center gap-4 rounded-2xl border border-mist-200 bg-white p-4 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-royal-200 hover:shadow-lift">
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-royal-50 text-royal-700 transition-colors group-hover:bg-royal-600 group-hover:text-white"><Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden /></span>
                   <span className="flex-1 font-semibold text-navy-900">{s.title}</span>
                   <ArrowUpRight className="h-4 w-4 shrink-0 text-mist-300 transition-colors group-hover:text-royal-600" aria-hidden />

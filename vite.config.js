@@ -59,7 +59,9 @@ function previewRouting() {
         const { pathname } = new URL(req.url, 'http://localhost');
         if (/^\/admin(\/|$)/.test(pathname)) { req.url = '/app.html'; return next(); }
         const clean = pathname.replace(/\/+$/, '') || '/index';
-        const exists = fs.existsSync(path.join(dist, pathname)) || fs.existsSync(path.join(dist, `${clean}.html`));
+        // Like Vercel's cleanUrls: /services → services.html (even though a services/ folder exists too).
+        if (fs.existsSync(path.join(dist, `${clean}.html`))) { req.url = `${clean}.html`; return next(); }
+        const exists = fs.existsSync(path.join(dist, pathname)) && fs.statSync(path.join(dist, pathname)).isFile();
         if (!exists && !pathname.startsWith('/api/')) {
           res.statusCode = 404;
           res.setHeader('Content-Type', 'text/html; charset=utf-8');

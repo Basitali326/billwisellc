@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X, Phone, Mail } from 'lucide-react';
+import { Menu, X, Phone, Mail, ChevronDown } from 'lucide-react';
 import Logo from '../ui/Logo.jsx';
 import Button from '../ui/Button.jsx';
 import { nav, site } from '../../config/site.js';
+import { services, serviceCategories } from '../../config/services.js';
 import { ease } from '../ui/Reveal.jsx';
 
 export default function Navbar() {
@@ -36,7 +37,7 @@ export default function Navbar() {
           <Logo dark={!solid} />
           <ul className="hidden items-center gap-1 md:flex">
             {nav.map((l) => (
-              <li key={l.to}>
+              <li key={l.to} className={l.to === '/services' ? 'relative flex items-center' : undefined}>
                 <NavLink
                   to={l.to}
                   end={l.to === '/'}
@@ -53,6 +54,7 @@ export default function Navbar() {
                     </>
                   )}
                 </NavLink>
+                {l.to === '/services' && <ServicesMenu solid={solid} pathname={pathname} />}
               </li>
             ))}
           </ul>
@@ -95,6 +97,7 @@ export default function Navbar() {
                   >
                     {l.label}
                   </NavLink>
+                  {l.to === '/services' && <MobileServices />}
                 </motion.li>
               ))}
             </ul>
@@ -107,5 +110,85 @@ export default function Navbar() {
         )}
       </AnimatePresence>
     </header>
+  );
+}
+
+/** Desktop "Services" dropdown: opens on hover or with the chevron button; Escape or clicking outside closes it. */
+function ServicesMenu({ solid, pathname }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  const timer = useRef();
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') { setOpen(false); ref.current?.querySelector('button')?.focus(); } };
+    const onClick = (e) => { if (!ref.current?.parentElement?.contains(e.target)) setOpen(false); };
+    window.addEventListener('keydown', onKey);
+    document.addEventListener('mousedown', onClick);
+    return () => { window.removeEventListener('keydown', onKey); document.removeEventListener('mousedown', onClick); };
+  }, [open]);
+  const show = () => { clearTimeout(timer.current); setOpen(true); };
+  const hide = () => { timer.current = setTimeout(() => setOpen(false), 150); };
+
+  return (
+    <div ref={ref} onMouseEnter={show} onMouseLeave={hide} className="-ml-3">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls="services-menu"
+        aria-label="Show all services"
+        onClick={() => setOpen((o) => !o)}
+        className={`grid h-8 w-8 place-items-center rounded-full transition-colors ${solid ? 'text-mist-600 hover:text-navy-900' : 'text-white/70 hover:text-white'}`}
+      >
+        <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden />
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="services-menu"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 8 }}
+            transition={{ duration: 0.2, ease }}
+            className="absolute left-1/2 top-full z-50 mt-3 w-[min(40rem,calc(100vw-2rem))] -translate-x-1/3 lg:-translate-x-1/2 rounded-3xl border border-mist-200 bg-white p-6 shadow-lift"
+          >
+            <div className="grid grid-cols-2 gap-6">
+              {serviceCategories.map((cat) => (
+                <div key={cat.id}>
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-mist-500">{cat.title}</p>
+                  <ul className="mt-3 space-y-0.5">
+                    {services.filter((s) => s.category === cat.id).map((s) => (
+                      <li key={s.slug}>
+                        <Link to={`/services/${s.slug}`} className="block rounded-xl px-3 py-2 text-sm font-medium text-navy-900 hover:bg-royal-50 hover:text-royal-700">{s.title}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <Link to="/services" className="mt-5 block rounded-2xl bg-mist-50 px-4 py-3 text-sm font-semibold text-royal-700 hover:bg-royal-50">View all services</Link>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+/** Mobile menu: expandable list of every service page under "Services". */
+function MobileServices() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="px-4">
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-services" className="flex items-center gap-2 py-2 text-sm font-semibold text-royal-700">
+        {open ? 'Hide' : 'Show'} all {services.length} services <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden />
+      </button>
+      {open && (
+        <ul id="mobile-services" className="mb-2 space-y-0.5 border-l-2 border-mist-200 pl-3">
+          {services.map((s) => (
+            <li key={s.slug}><Link to={`/services/${s.slug}`} className="block rounded-xl px-3 py-2.5 font-medium text-navy-900 hover:bg-royal-50">{s.title}</Link></li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }

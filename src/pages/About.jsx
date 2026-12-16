@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { Target, Eye, ShieldCheck, MessagesSquare, Handshake } from 'lucide-react';
 import useSEO from '../hooks/useSEO.js';
 import PageTransition from '../components/layout/PageTransition.jsx';
@@ -14,6 +15,8 @@ const values = [
   { icon: Handshake, title: 'Partnership', text: 'We work as an extension of your team.' },
 ];
 
+const inline = 'font-medium text-royal-700 underline decoration-royal-200 underline-offset-4 hover:decoration-royal-600';
+
 const initials = (name) => name.split(/\s+/).map((p) => p[0]).slice(0, 2).join('').toUpperCase();
 
 export default function About() {
@@ -28,8 +31,8 @@ export default function About() {
           <SectionHeading align="left" eyebrow="Who we are" title="Billing specialists for healthcare." accent={['healthcare.']} />
           <Reveal delay={0.1}>
             <div className="mt-6 space-y-5 text-lg leading-relaxed text-mist-600">
-              <p>Billwise LLC is a team of medical billing and credentialing specialists with offices in Tigard, Oregon and Boulder, Colorado. We work with doctors, hospitals and clinics.</p>
-              <p>We take on the detailed work of claims, follow-up and payer enrollment so your staff can stay focused on patients.</p>
+              <p>Billwise LLC is a team of medical billing and credentialing specialists with offices in <Link to="/medical-billing-oregon" className={inline}>Tigard, Oregon</Link> and <Link to="/medical-billing-colorado" className={inline}>Boulder, Colorado</Link>. We work with doctors, hospitals and clinics.</p>
+              <p>We take on the detailed work of <Link to="/services/claims-submission" className={inline}>claims</Link>, <Link to="/services/ar-follow-up" className={inline}>follow-up</Link> and <Link to="/services/insurance-enrollment" className={inline}>payer enrollment</Link> so your staff can stay focused on patients.</p>
             </div>
           </Reveal>
         </div>

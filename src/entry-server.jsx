@@ -31,3 +31,33 @@ export function render(url) {
     );
   });
 }
+
+/**
+ * Content-driven routes for scripts/prerender.js: one page per service, office location and
+ * published blog post (drafts are excluded from production builds; see src/content/index.js).
+ */
+import { services } from './config/services.js';
+import { serviceDocs, locations, posts } from './content/index.js';
+
+export function contentRoutes() {
+  return [
+    ...services.filter((s) => serviceDocs[s.slug]).map((s) => ({
+      path: `/services/${s.slug}`, out: `services/${s.slug}.html`, page: 'src/pages/ServicePage.jsx', kind: 'service',
+      words: serviceDocs[s.slug].words,
+      sources: ['src/pages/ServicePage.jsx', `src/content/services/${s.slug}.md`, 'src/config/services.js'],
+    })),
+    ...locations.map((l) => ({
+      path: l.path, out: `${l.path.slice(1)}.html`, page: 'src/pages/LocationPage.jsx', kind: 'location',
+      words: l.doc.words,
+      sources: ['src/pages/LocationPage.jsx', `src/content/locations/${l.id}.md`],
+    })),
+    // The blog list is always built, but only listed in the sitemap once a post is published.
+    { path: '/blog', out: 'blog.html', page: 'src/pages/BlogIndex.jsx', kind: 'blog-index', sitemap: posts.some((p) => !p.draft),
+      sources: ['src/pages/BlogIndex.jsx', 'src/content/blog'] },
+    ...posts.map((p) => ({
+      path: `/blog/${p.slug}`, out: `blog/${p.slug}.html`, page: 'src/pages/BlogPost.jsx', kind: 'post',
+      words: p.doc.words, draft: !!p.draft, sitemap: !p.draft,
+      sources: ['src/pages/BlogPost.jsx', `src/content/blog/${p.slug}.md`],
+    })),
+  ];
+}

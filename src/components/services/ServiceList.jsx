@@ -26,7 +26,7 @@ export default function ServiceList() {
                       <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-royal-50 text-royal-700 ring-1 ring-royal-100">
                         <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
                       </span>
-                      <h3 className="text-xl font-bold leading-snug">{s.title}</h3>
+                      <h3 className="text-xl font-bold leading-snug"><Link to={`/services/${s.slug}`} className="hover:text-royal-700">{s.title}</Link></h3>
                     </div>
                     <p className="mt-4 leading-relaxed text-mist-600">{s.summary}</p>
                     <ul className="mt-5 flex-1 space-y-2.5">
@@ -37,9 +37,14 @@ export default function ServiceList() {
                         </li>
                       ))}
                     </ul>
-                    <Link to={`/submit-request?service=${s.slug}`} className="group mt-6 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-royal-700">
-                      Request this service <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
-                    </Link>
+                    <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                      <Link to={`/services/${s.slug}`} className="group inline-flex items-center gap-1.5 text-sm font-semibold text-royal-700" aria-label={`Learn more about ${s.title}`}>
+                        Learn more <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                      </Link>
+                      <Link to={`/submit-request?service=${s.slug}`} className="text-sm font-semibold text-mist-600 underline decoration-mist-300 underline-offset-4 hover:text-navy-900">
+                        Request this service
+                      </Link>
+                    </div>
                   </motion.article>
                 );
               })}
