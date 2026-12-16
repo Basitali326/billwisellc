@@ -17,6 +17,7 @@ export default function BlogIndex() {
     title: 'Medical Billing Blog',
     path: '/blog',
     description: 'Practical articles from Billwise LLC on medical billing, claim denials, credentialing and A/R follow-up for doctors, hospitals and clinics.',
+    noindex: posts.length === 0, // keep an empty blog out of search results until the first article is published
   });
   return (
     <PageTransition>
@@ -36,8 +37,8 @@ export default function BlogIndex() {
                     <Link to={`/blog/${p.slug}`} className="hover:text-royal-700">{p.title}</Link>
                   </h2>
                   <p className="mt-3 flex-1 leading-relaxed text-mist-600">{p.description}</p>
-                  <Link to={`/blog/${p.slug}`} className="group mt-6 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-royal-700" aria-label={`Read the article: ${p.title}`}>
-                    Read the article <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                  <Link to={`/blog/${p.slug}`} className="group mt-6 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-royal-700">
+                    Read the article<span className="sr-only">: {p.title}</span> <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
                   </Link>
                 </article>
               </li>

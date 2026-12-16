@@ -20,6 +20,11 @@
 }
 
 @layer components {
+  /* Home marquee: scrolls on desktop only; still on small screens and for reduced motion. */
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  .marquee-track { animation: marquee 45s linear infinite; }
+  .marquee-track:hover { animation-play-state: paused; }
+  @media (max-width: 767px), (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
   .container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
   .eyebrow { @apply inline-flex items-center gap-2 rounded-full border border-royal-100 bg-royal-50/80 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-royal-700; }
   .eyebrow-dark { @apply inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-royal-200 backdrop-blur; }

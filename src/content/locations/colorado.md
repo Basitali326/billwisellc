@@ -43,3 +43,17 @@ Adding a provider or a new location in Colorado means enrolling with Medicare, w
 Our Colorado office is at **1942 Broadway Ste 314C, Boulder, CO 80302**. You can call our team at **+1 503-360-9994** or email **Info@billwisellc.com**, or [submit a request](/submit-request) with a short description of what you need, and we'll follow up.
 
 To see everything we offer, browse [all of our medical billing services](/services).
+
+## Frequently asked questions
+
+### Can you help with Health First Colorado claims?
+
+Yes. Providers must be enrolled with Health First Colorado before claims can be paid, so we confirm enrollment, check eligibility before visits and follow the program's billing requirements.
+
+### Do we need to switch billing software?
+
+No. We work inside your existing billing software and clearinghouse wherever possible, so your records stay in one place.
+
+### How do we get started?
+
+Submit a request or call our team. We start by reviewing your open claims, recent denials and A/R aging, then agree a scope that fits your practice.

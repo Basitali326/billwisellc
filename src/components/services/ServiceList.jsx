@@ -38,8 +38,8 @@ export default function ServiceList() {
                       ))}
                     </ul>
                     <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-                      <Link to={`/services/${s.slug}`} className="group inline-flex items-center gap-1.5 text-sm font-semibold text-royal-700" aria-label={`Learn more about ${s.title}`}>
-                        Learn more <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                      <Link to={`/services/${s.slug}`} className="group inline-flex items-center gap-1.5 text-sm font-semibold text-royal-700">
+                        Learn more<span className="sr-only"> about {s.title}</span> <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
                       </Link>
                       <Link to={`/submit-request?service=${s.slug}`} className="text-sm font-semibold text-mist-600 underline decoration-mist-300 underline-offset-4 hover:text-navy-900">
                         Request this service

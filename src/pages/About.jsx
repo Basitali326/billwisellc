@@ -32,7 +32,7 @@ export default function About() {
           <Reveal delay={0.1}>
             <div className="mt-6 space-y-5 text-lg leading-relaxed text-mist-600">
               <p>Billwise LLC is a team of medical billing and credentialing specialists with offices in <Link to="/medical-billing-oregon" className={inline}>Tigard, Oregon</Link> and <Link to="/medical-billing-colorado" className={inline}>Boulder, Colorado</Link>. We work with doctors, hospitals and clinics.</p>
-              <p>We take on the detailed work of <Link to="/services/claims-submission" className={inline}>claims</Link>, <Link to="/services/ar-follow-up" className={inline}>follow-up</Link> and <Link to="/services/insurance-enrollment" className={inline}>payer enrollment</Link> so your staff can stay focused on patients.</p>
+              <p>We take on the detailed work of <Link to="/services/claims-submission" className={inline}>claims</Link>, <Link to="/services/ar-follow-up" className={inline}>follow-up</Link> and <Link to="/services/insurance-enrollment" className={inline}>payer enrollment</Link> so your staff can stay focused on patients. See <Link to="/services" className={inline}>all of our services</Link> or visit our <Link to="/blog" className={inline}>blog</Link>.</p>
             </div>
           </Reveal>
         </div>

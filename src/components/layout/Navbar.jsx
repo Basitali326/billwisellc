@@ -166,7 +166,15 @@ function ServicesMenu({ solid, pathname }) {
                 </div>
               ))}
             </div>
-            <Link to="/services" className="mt-5 block rounded-2xl bg-mist-50 px-4 py-3 text-sm font-semibold text-royal-700 hover:bg-royal-50">View all services</Link>
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-2xl bg-mist-50 px-4 py-3 text-sm">
+              <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span className="font-semibold text-mist-500">Locations:</span>
+                {site.locations.map((l) => (
+                  <Link key={l.page} to={l.page} className="font-medium text-navy-900 hover:text-royal-700">{l.pageLabel}</Link>
+                ))}
+              </p>
+              <Link to="/services" className="font-semibold text-royal-700 hover:text-royal-800">View all services</Link>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -186,6 +194,9 @@ function MobileServices() {
         <ul id="mobile-services" className="mb-2 space-y-0.5 border-l-2 border-mist-200 pl-3">
           {services.map((s) => (
             <li key={s.slug}><Link to={`/services/${s.slug}`} className="block rounded-xl px-3 py-2.5 font-medium text-navy-900 hover:bg-royal-50">{s.title}</Link></li>
+          ))}
+          {site.locations.map((l) => (
+            <li key={l.page}><Link to={l.page} className="block rounded-xl px-3 py-2.5 font-medium text-navy-900 hover:bg-royal-50">{l.pageLabel}</Link></li>
           ))}
         </ul>
       )}

@@ -42,3 +42,17 @@ Adding a provider or opening a new location in Oregon means enrolling with Medic
 Our Oregon office is at **9710 SW North Dakota St, Tigard, OR 97223**. You can reach our team by phone at **+1 503-360-9994** or by email at **Info@billwisellc.com**, or [submit a request](/submit-request) with a short description of what you need, and we'll follow up.
 
 If you'd like to see everything we offer first, you can browse [all of our medical billing services](/services).
+
+## Frequently asked questions
+
+### Can you help with Oregon Health Plan (OHP) claims?
+
+Yes. OHP claims often depend on the patient's coordinated care organization (CCO), so we check coverage and the CCO before the visit and follow that plan's requirements.
+
+### Do we need to switch billing software?
+
+No. We work inside your existing billing software and clearinghouse wherever possible, so your records stay in one place.
+
+### How do we get started?
+
+Submit a request or call our team. We start by reviewing your open claims, recent denials and A/R aging, then agree a scope that fits your practice.

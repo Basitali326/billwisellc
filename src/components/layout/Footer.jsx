@@ -46,7 +46,7 @@ export default function Footer() {
               })}
             </div>
           </div>
-          <FooterCol title="Company" className="lg:col-span-2" links={[...nav, { label: 'Blog', to: '/blog' }, { label: 'Submit a Request', to: '/submit-request' }, { label: 'Leave a Review', to: '/leave-a-review' }]} />
+          <FooterCol title="Company" className="lg:col-span-2" links={[...nav, { label: 'Submit a Request', to: '/submit-request' }, { label: 'Leave a Review', to: '/leave-a-review' }]} />
           <FooterCol title="Services" className="lg:col-span-4 sm:[&_ul]:columns-2 lg:[&_ul]:columns-1 xl:[&_ul]:columns-2" links={services.map((s) => ({ label: s.title, to: `/services/${s.slug}` }))} />
           <div className="space-y-10 lg:col-span-2">
             <FooterCol title="Locations" links={site.locations.filter((l) => l.page).map((l) => ({ label: l.pageLabel, to: l.page }))} />

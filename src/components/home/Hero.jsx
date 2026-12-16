@@ -9,12 +9,12 @@ export default function Hero() {
   const fade = useTransform(scrollY, [0, 500], [1, 0.25]);
   return (
     <section className="relative isolate overflow-hidden bg-navy-950 pb-20 pt-32 sm:pt-40 lg:min-h-[100svh] lg:pb-28">
-      {/* animated background */}
+      {/* background glow: animated on desktop; static and smaller on mobile and for reduced motion */}
       <div aria-hidden className="absolute inset-0 -z-10">
         <div className="absolute inset-0 grid-bg-dark mask-fade" />
-        <div className="absolute -left-48 -top-48 h-[40rem] w-[40rem] rounded-full bg-royal-600/35 blur-[130px] animate-drift" />
-        <div className="absolute right-[-12rem] top-1/4 h-[34rem] w-[34rem] rounded-full bg-royal-400/20 blur-[130px] animate-drift-slow" />
-        <div className="absolute bottom-[-14rem] left-1/3 h-[30rem] w-[30rem] rounded-full bg-indigo-500/20 blur-[130px] animate-drift" />
+        <div className="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-royal-600/35 blur-[70px] md:-left-48 md:-top-48 md:h-[40rem] md:w-[40rem] md:blur-[130px] md:motion-safe:animate-drift" />
+        <div className="absolute -right-24 top-1/4 h-64 w-64 rounded-full bg-royal-400/20 blur-[70px] md:right-[-12rem] md:h-[34rem] md:w-[34rem] md:blur-[130px] md:motion-safe:animate-drift-slow" />
+        <div className="absolute bottom-[-14rem] left-1/3 hidden h-[30rem] w-[30rem] rounded-full bg-indigo-500/20 blur-[130px] md:block md:motion-safe:animate-drift" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-navy-950" />
       </div>
 

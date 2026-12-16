@@ -5,7 +5,7 @@ import PageTransition from '../components/layout/PageTransition.jsx';
 import PageHero from '../components/layout/PageHero.jsx';
 import Button from '../components/ui/Button.jsx';
 import { RelatedServices, CtaBand } from '../components/content/ContentBlocks.jsx';
-import { Markdown, list } from '../lib/markdown.jsx';
+import { Markdown, FaqList, faqJsonLd, list } from '../lib/markdown.jsx';
 import { site } from '../config/site.js';
 import { breadcrumbJsonLd } from '../config/schema.js';
 import { locations } from '../content/index.js';
@@ -21,7 +21,7 @@ export default function LocationPage({ id }) {
 
 function LocationView({ loc, office }) {
   const crumbs = [{ name: 'Home', path: '/' }, { name: loc.title, path: loc.path }];
-  const jsonLd = useMemo(() => [breadcrumbJsonLd(crumbs)], [loc.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  const jsonLd = useMemo(() => [breadcrumbJsonLd(crumbs), ...(loc.doc.faqs.length ? [faqJsonLd(loc.doc.faqs)] : [])], [loc.id]); // eslint-disable-line react-hooks/exhaustive-deps
   useSEO({ seoTitle: loc.seoTitle, description: loc.description, path: loc.path, jsonLd });
 
   return (
@@ -53,6 +53,13 @@ function LocationView({ loc, office }) {
             </div>
           </aside>
         </div>
+
+        {loc.doc.faqs.length > 0 && (
+          <section className="mt-20 max-w-3xl" aria-labelledby="location-faq">
+            <h2 id="location-faq" className="mb-6 text-2xl font-bold sm:text-3xl">Frequently asked questions</h2>
+            <FaqList faqs={loc.doc.faqs} />
+          </section>
+        )}
 
         <div className="mt-20">
           <RelatedServices slugs={list(loc.related)} title="Services we provide" />

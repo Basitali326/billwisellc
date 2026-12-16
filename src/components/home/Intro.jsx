@@ -26,7 +26,10 @@ export default function Intro() {
               Learn how we handle{' '}
               <Link to="/services/denial-management" className="font-medium text-royal-700 underline decoration-royal-200 underline-offset-4 hover:decoration-royal-600">denial management</Link>,{' '}
               <Link to="/services/ar-follow-up" className="font-medium text-royal-700 underline decoration-royal-200 underline-offset-4 hover:decoration-royal-600">A/R follow-up</Link> and{' '}
-              <Link to="/services/credentialing" className="font-medium text-royal-700 underline decoration-royal-200 underline-offset-4 hover:decoration-royal-600">provider credentialing</Link>.
+              <Link to="/services/credentialing" className="font-medium text-royal-700 underline decoration-royal-200 underline-offset-4 hover:decoration-royal-600">provider credentialing</Link>, see how we support practices in{' '}
+              <Link to="/medical-billing-oregon" className="font-medium text-royal-700 underline decoration-royal-200 underline-offset-4 hover:decoration-royal-600">Oregon</Link> and{' '}
+              <Link to="/medical-billing-colorado" className="font-medium text-royal-700 underline decoration-royal-200 underline-offset-4 hover:decoration-royal-600">Colorado</Link>, or visit our{' '}
+              <Link to="/blog" className="font-medium text-royal-700 underline decoration-royal-200 underline-offset-4 hover:decoration-royal-600">medical billing blog</Link>.
             </p>
           </Reveal>
           <Reveal delay={0.25}>
